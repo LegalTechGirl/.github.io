@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Senior Program Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0d0d0f;
+    --paper: #f5f2ec;
+    --gold: #c8a96e;
+    --gold-light: #e8d5aa;
+    --slate: #2a2d3a;
+    --muted: #7a7a82;
+    --accent: #1a3a5c;
+    --rule: rgba(13,13,15,0.12);
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.6;
+  }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 4rem;
+    background: rgba(245,242,236,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .nav-mark {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 8rem 4rem 6rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.35s forwards;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    font-weight: 700;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--slate);
+    max-width: 480px;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.65s forwards;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    gap: 1rem;
+    margin-top: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent);
+  }
+
+  .btn-secondary {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .btn-secondary:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-graphic {
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-graphic::before {
+    content: '';
+    position: absolute;
+    width: 140%;
+    height: 140%;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 2px,
+      rgba(200,169,110,0.08) 2px,
+      rgba(200,169,110,0.08) 3px
+    );
+  }
+
+  .big-letter {
+    font-family: var(--serif);
+    font-size: 36vw;
+    font-weight: 900;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    user-select: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 3rem;
+    left: 3rem;
+    right: 3rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(200,169,110,0.3);
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .stat {
+    background: rgba(26,58,92,0.95);
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--gold);
+    display: block;
+  }
+
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,242,236,0.6);
+    margin-top: 0.25rem;
+    display: block;
+  }
+
+  /* ── SECTION SCAFFOLDING ── */
+  section {
+    padding: 7rem 4rem;
+    position: relative;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::after {
+    content: '';
+    height: 1px;
+    width: 3rem;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  /* ── EXPERTISE ── */
+  #expertise {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  #expertise .section-title { color: var(--paper); }
+
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(200,169,110,0.2);
+    margin-top: 4rem;
+  }
+
+  .expertise-card {
+    background: #13141a;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .expertise-card:hover { background: #1a1d27; }
+
+  .expertise-card::before {
+    content: attr(data-num);
+    font-family: var(--serif);
+    font-size: 6rem;
+    font-weight: 900;
+    color: rgba(200,169,110,0.07);
+    position: absolute;
+    top: -1rem;
+    right: 1rem;
+    line-height: 1;
+  }
+
+  .expertise-icon {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .expertise-card h3 {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--paper);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .expertise-card p {
+    font-size: 0.9rem;
+    color: rgba(245,242,236,0.6);
+    line-height: 1.75;
+  }
+
+  .expertise-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.5rem;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid rgba(200,169,110,0.3);
+    color: rgba(200,169,110,0.8);
+  }
+
+  /* ── EXPERIENCE TIMELINE ── */
+  #experience { background: var(--paper); }
+
+  .experience-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 6rem;
+    margin-top: 4rem;
+  }
+
+  .experience-intro {
+    position: sticky;
+    top: 8rem;
+    height: fit-content;
+  }
+
+  .experience-intro p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-top: 1.5rem;
+  }
+
+  .sector-pills {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+
+  .sector-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    border-left: 2px solid var(--gold);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .sector-pill span {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 2rem;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--rule);
+    position: relative;
+    transition: all 0.2s;
+  }
+
+  .timeline-item:last-child { border-bottom: 1px solid var(--rule); }
+
+  .timeline-year {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    padding-top: 0.2rem;
+  }
+
+  .timeline-type {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .type-tech { background: rgba(26,58,92,0.1); color: var(--accent); }
+  .type-legal { background: rgba(200,169,110,0.15); color: #8a6d35; }
+  .type-gov { background: rgba(42,45,58,0.1); color: var(--slate); }
+
+  .timeline-org {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-role {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 0.75rem;
+  }
+
+  .timeline-detail {
+    font-size: 0.9rem;
+    color: var(--slate);
+    line-height: 1.75;
+  }
+
+  /* ── IMPACT / METRICS ── */
+  #impact {
+    background: var(--accent);
+    color: var(--paper);
+    overflow: hidden;
+    position: relative;
+  }
+
+  #impact::before {
+    content: 'IMPACT';
+    font-family: var(--serif);
+    font-size: 22vw;
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  #impact .section-title { color: var(--paper); }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(200,169,110,0.25);
+    margin-top: 4rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .impact-card {
+    background: rgba(13,13,15,0.5);
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+
+  .impact-number {
+    font-family: var(--serif);
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+
+  .impact-unit {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--gold-light);
+  }
+
+  .impact-desc {
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    color: rgba(245,242,236,0.55);
+    margin-top: 0.75rem;
+    line-height: 1.6;
+  }
+
+  /* ── VALUE PROPOSITION / CONSULTING ── */
+  #value {
+    background: var(--paper);
+    position: relative;
+  }
+
+  .value-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    margin-top: 4rem;
+    align-items: start;
+  }
+
+  .value-text p {
+    color: var(--slate);
+    font-size: 1rem;
+    line-height: 1.85;
+    margin-bottom: 1.5rem;
+  }
+
+  .offering-list {
+    list-style: none;
+    margin-top: 2rem;
+  }
+
+  .offering-list li {
+    display: flex;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--rule);
+    align-items: flex-start;
+  }
+
+  .offering-list li:last-child { border-bottom: 1px solid var(--rule); }
+
+  .offering-num {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--gold);
+    padding-top: 0.15rem;
+    flex-shrink: 0;
+    width: 2rem;
+  }
+
+  .offering-text strong {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+    color: var(--ink);
+  }
+
+  .offering-text span {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+
+  .credentials-box {
+    background: var(--ink);
+    padding: 3rem;
+    color: var(--paper);
+    position: sticky;
+    top: 8rem;
+  }
+
+  .credentials-box h3 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(200,169,110,0.25);
+  }
+
+  .cred-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .cred-item:last-child { border-bottom: none; }
+
+  .cred-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--paper);
+  }
+
+  .cred-sub {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: rgba(245,242,236,0.45);
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    padding: 8rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contact::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(200,169,110,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  #contact .section-title {
+    color: var(--paper);
+    margin-bottom: 1.5rem;
+  }
+
+  #contact p {
+    color: rgba(245,242,236,0.55);
+    max-width: 500px;
+    margin: 0 auto 3rem;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1rem 2rem;
+    border: 1px solid rgba(200,169,110,0.35);
+    color: var(--gold-light);
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover {
+    background: rgba(200,169,110,0.1);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0a0a0c;
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer span {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: rgba(245,242,236,0.25);
+    text-transform: uppercase;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 8rem 2rem 4rem; }
+    .hero-right { height: 300px; }
+    section { padding: 4rem 2rem; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .experience-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .experience-intro { position: static; }
+    .impact-grid { grid-template-columns: repeat(2, 1fr); }
+    .value-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .credentials-box { position: static; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-mark">Portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#value">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Senior Program Manager &nbsp;·&nbsp; Available for Engagements</div>
+    <h1 class="hero-name">Where <em>Law,</em><br>Tech &amp; Order<br>Converge.</h1>
+    <div class="hero-title">Technical Program Management · Legal Operations · Global Compliance</div>
+    <p class="hero-desc">
+      A rare triple-domain expert with 10+ years navigating the most complex intersections of technology, legal process, and regulatory compliance — across Big Tech, global law firms, and government.
+    </p>
+    <div class="hero-cta-row">
+      <a href="#value" class="btn-primary">Explore Services</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-graphic">
+      <div class="big-letter">§</div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number">10+</span>
+          <span class="stat-label">Years Experience</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">3</span>
+          <span class="stat-label">Sectors Mastered</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">8+</span>
+          <span class="stat-label">Global Orgs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="section-label">Core Disciplines</div>
+  <h2 class="section-title" style="color:var(--paper)">Three domains.<br>One strategic mind.</h2>
+
+  <div class="expertise-grid">
+    <div class="expertise-card reveal" data-num="01">
+      <div class="expertise-icon">⬡ &nbsp;Technical Program Management</div>
+      <h3>Delivering Complex Programs at Scale</h3>
+      <p>Expert at orchestrating cross-functional, multi-stakeholder programs across globally distributed teams. From product launches to regulatory technology implementations, bringing engineering rigor to ambiguous problems.</p>
+      <div class="expertise-tags">
+        <span class="tag">Agile / Scrum</span>
+        <span class="tag">OKR Frameworks</span>
+        <span class="tag">Roadmap Planning</span>
+        <span class="tag">Risk Management</span>
+        <span class="tag">Executive Reporting</span>
+        <span class="tag">Change Management</span>
+      </div>
+    </div>
+
+    <div class="expertise-card reveal" data-num="02">
+      <div class="expertise-icon">⬡ &nbsp;Legal Operations</div>
+      <h3>Modernizing the Practice of Law</h3>
+      <p>Bridge between legal and business to streamline how legal departments operate — from matter management and vendor oversight to legal technology adoption and workflow automation inside Am Law 100 firms and in-house teams.</p>
+      <div class="expertise-tags">
+        <span class="tag">Legal Tech Stack</span>
+        <span class="tag">Matter Management</span>
+        <span class="tag">Outside Counsel</span>
+        <span class="tag">Budget Optimization</span>
+        <span class="tag">Process Design</span>
+        <span class="tag">e-Billing</span>
+      </div>
+    </div>
+
+    <div class="expertise-card reveal" data-num="03">
+      <div class="expertise-icon">⬡ &nbsp;Global Compliance</div>
+      <h3>Regulatory Fluency Across Jurisdictions</h3>
+      <p>Designing and operationalizing compliance programs for multinational environments — translating regulatory mandates (GDPR, CCPA, SOX, government contracting) into executable frameworks that don't slow the business down.</p>
+      <div class="expertise-tags">
+        <span class="tag">GDPR / CCPA</span>
+        <span class="tag">Government Contracts</span>
+        <span class="tag">Policy Development</span>
+        <span class="tag">Audit Readiness</span>
+        <span class="tag">Privacy Programs</span>
+        <span class="tag">SOX Compliance</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career History</div>
+  <h2 class="section-title">Forged across<br>every arena.</h2>
+
+  <div class="experience-layout">
+    <div class="experience-intro reveal">
+      <p>A deliberate career path built across three distinct worlds — Big Tech, global law firms, and government — creating a perspective no single-track career can replicate.</p>
+      <div class="sector-pills">
+        <div class="sector-pill"><span></span>Big Tech (Amazon · Meta)</div>
+        <div class="sector-pill"><span></span>Am Law 100 Firms (K&amp;L Gates · Wilson Sonsini · Hogan Lovells)</div>
+        <div class="sector-pill"><span></span>Government &amp; Regulatory (TSP · Serco)</div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-year">Big Tech</div>
+        <div>
+          <span class="timeline-type type-tech">Technology</span>
+          <div class="timeline-org">Amazon</div>
+          <div class="timeline-role">Senior Technical Program Manager</div>
+          <div class="timeline-detail">Led large-scale cross-functional programs across engineering, legal, and compliance organizations. Drove operational excellence for products and services operating at global scale — managing ambiguity, aligning disparate stakeholder groups, and delivering on aggressive timelines in a high-velocity environment.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-year">Big Tech</div>
+        <div>
+          <span class="timeline-type type-tech">Technology</span>
+          <div class="timeline-org">Meta</div>
+          <div class="timeline-role">Program Manager — Legal & Compliance</div>
+          <div class="timeline-detail">Managed programs at the intersection of policy, legal operations, and product — navigating a complex regulatory environment and fast-moving product organization simultaneously. Built scalable frameworks to operationalize compliance obligations across global markets.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-year">Law Firms</div>
+        <div>
+          <span class="timeline-type type-legal">Legal</span>
+          <div class="timeline-org">K&amp;L Gates &nbsp;·&nbsp; Wilson Sonsini &nbsp;·&nbsp; Hogan Lovells</div>
+          <div class="timeline-role">Legal Operations Program Manager</div>
+          <div class="timeline-detail">Embedded within three of the world's premier law firms, modernizing legal operations infrastructure — implementing legal technology platforms, redesigning matter management workflows, optimizing outside counsel relationships, and translating attorney needs into operational solutions with measurable ROI.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-year">Government</div>
+        <div>
+          <span class="timeline-type type-gov">Public Sector</span>
+          <div class="timeline-org">TSP &nbsp;·&nbsp; Serco</div>
+          <div class="timeline-role">Program Manager — Regulatory & Government</div>
+          <div class="timeline-detail">Delivered program management in regulated government and public sector environments — managing compliance-critical projects, interfacing with agency stakeholders, and ensuring delivery against stringent contractual and regulatory obligations. Developed fluency in procurement, government contracting, and public sector accountability frameworks.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="section-label" style="position:relative;z-index:2;">Quantified Results</div>
+  <h2 class="section-title" style="position:relative;z-index:2;">Results that speak<br>for themselves.</h2>
+
+  <div class="impact-grid">
+    <div class="impact-card reveal">
+      <span class="impact-number">10<span class="impact-unit">+</span></span>
+      <div class="impact-desc">Years managing high-stakes programs across three sectors without missing a critical delivery</div>
+    </div>
+    <div class="impact-card reveal">
+      <span class="impact-number">3<span class="impact-unit">×</span></span>
+      <div class="impact-desc">Domain depth — rare combination of Big Tech scale, legal precision, and government rigor</div>
+    </div>
+    <div class="impact-card reveal">
+      <span class="impact-number">8<span class="impact-unit">+</span></span>
+      <div class="impact-desc">World-class organizations navigated — from Fortune 500 tech giants to Am Law 100 firms</div>
+    </div>
+    <div class="impact-card reveal">
+      <span class="impact-number">∞</span>
+      <div class="impact-desc">Stakeholder complexity managed — from C-suite executives to government regulators to legal partners</div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE / SERVICES -->
+<section id="value">
+  <div class="section-label">How I Can Help</div>
+  <h2 class="section-title">Built for the<br>hard problems.</h2>
+
+  <div class="value-layout">
+    <div class="value-text reveal">
+      <p>Whether you need a senior leader to embed within your organization or an independent expert to solve a specific challenge, I bring the rare ability to operate fluently across technical, legal, and regulatory domains simultaneously.</p>
+      <p>I'm available for full-time senior roles and select consulting engagements with organizations that demand more than a single-discipline specialist.</p>
+
+      <ul class="offering-list">
+        <li>
+          <span class="offering-num">01</span>
+          <div class="offering-text">
+            <strong>Legal Technology Transformation</strong>
+            <span>Assess, select, and implement legal tech platforms — from CLM and matter management to e-billing and AI-powered legal tools.</span>
+          </div>
+        </li>
+        <li>
+          <span class="offering-num">02</span>
+          <div class="offering-text">
+            <strong>Compliance Program Build-Out</strong>
+            <span>Design and operationalize compliance frameworks for GDPR, CCPA, government contracting, and sector-specific regulation.</span>
+          </div>
+        </li>
+        <li>
+          <span class="offering-num">03</span>
+          <div class="offering-text">
+            <strong>Technical Program Leadership</strong>
+            <span>Drive complex, cross-functional programs from inception to delivery — including those spanning legal, engineering, and policy teams.</span>
+          </div>
+        </li>
+        <li>
+          <span class="offering-num">04</span>
+          <div class="offering-text">
+            <strong>Legal Ops Process Optimization</strong>
+            <span>Audit and redesign legal department workflows to reduce cost, cycle time, and risk — with practical implementation, not just strategy decks.</span>
+          </div>
+        </li>
+        <li>
+          <span class="offering-num">05</span>
+          <div class="offering-text">
+            <strong>Regulatory Readiness Advisory</strong>
+            <span>Prepare organizations for regulatory audits, government contract compliance, and cross-jurisdictional data governance obligations.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="credentials-box reveal">
+      <h3>Credentials at a Glance</h3>
+
+      <div class="cred-item">
+        <div class="cred-title">Amazon</div>
+        <div class="cred-sub">Big Tech · TPM · Scale & Speed</div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-title">Meta</div>
+        <div class="cred-sub">Big Tech · Legal Ops · Global Policy</div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-title">K&L Gates</div>
+        <div class="cred-sub">Am Law 100 · Legal Operations</div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-title">Wilson Sonsini</div>
+        <div class="cred-sub">Am Law 100 · Legal Operations</div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-title">Hogan Lovells</div>
+        <div class="cred-sub">Am Law 100 · Legal Technology</div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-title">TSP · Serco</div>
+        <div class="cred-sub">Government · Regulatory Compliance</div>
+      </div>
+      <div class="cred-item" style="margin-top:1.5rem; border-top: 1px solid rgba(200,169,110,0.2); padding-top:1.5rem;">
+        <div class="cred-title" style="color:var(--gold);">Available for</div>
+        <div class="cred-sub" style="margin-top:0.4rem; line-height:1.8;">Senior Corporate Roles &nbsp;·&nbsp; Consulting Engagements&nbsp;·&nbsp; Advisory Positions&nbsp;·&nbsp; Fractional CLO/CPO Support</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label" style="justify-content:center;">Let's Connect</div>
+  <h2 class="section-title">Ready for the<br>next challenge.</h2>
+  <p>Whether you're hiring for a senior leadership role or need a trusted expert to solve a complex program, legal ops, or compliance problem — let's talk.</p>
+  <div class="contact-links">
+    <a href="mailto:hello@yourname.com" class="contact-link">
+      ✉ &nbsp; Email Me
+    </a>
+    <a href="https://linkedin.com" class="contact-link" target="_blank">
+      in &nbsp; LinkedIn
+    </a>
+    <a href="#" class="contact-link">
+      ↓ &nbsp; Download CV
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Senior Program Manager · Legal Ops · Compliance</span>
+  <span>Open to opportunities · Worldwide</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80 * (Array.from(reveals).indexOf(entry.target) % 4));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
